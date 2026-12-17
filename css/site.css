@@ -42,16 +42,35 @@ p{margin:0}
 .bt-nav{min-height:42px;padding:0 18px;font-size:.8rem}
 .menu-bt{display:none;background:none;border:1.5px solid var(--linha2);height:42px;padding:0 16px;font:700 .8rem/1 var(--f);font-stretch:112%;letter-spacing:.14em;text-transform:uppercase}
 
-/* hero: olhares no escuro */
-.hero{position:relative;height:100svh;min-height:310px;max-height:1200px;background:#07080a;overflow:hidden;text-align:center;
-  --q:min(86svh,1080px,150vw);--qt:calc(var(--nav) - 4.5svh)}
-.cena,.cena canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.cena img,.cena video{position:absolute;left:50%;top:var(--qt);width:var(--q);max-width:none;height:var(--q);margin-left:calc(var(--q) / -2)}
-.cena img{visibility:hidden}
-.parado img{visibility:visible}.parado canvas{display:none}
-.h-txt{position:absolute;z-index:2;inset:auto 16px clamp(18px,4.4svh,44px);display:grid;justify-items:center;gap:clamp(8px,1.7svh,16px)}
-.h-txt::before{content:"";position:absolute;z-index:-1;inset:-15svh -20px -120px;background:linear-gradient(transparent,#07080a 14.5svh);pointer-events:none}
-.h-txt h1{font:700 clamp(3.1rem,min(8.6vw,15.5svh),8.8rem)/.9 var(--g);letter-spacing:.02em;text-transform:uppercase;color:var(--tx);white-space:nowrap;animation:sobe .7s .05s var(--ease) both}
+/* hero: três molduras. --a é a altura do quadro do meio; o resto sai dela */
+@property --r{syntax:"<percentage>";inherits:false;initial-value:150%}
+.hero{--a:min(46.5svh,33vw,620px);position:relative;height:100svh;min-height:310px;max-height:1200px;padding-top:var(--nav);background:radial-gradient(60% 62% at 50% 44%,#14171b,#07080a 78%);overflow:hidden;text-align:center;
+  display:grid;grid-template-rows:minmax(0,1fr) auto}
+.quadros{position:relative;display:flex;align-items:center;justify-content:center;gap:calc(var(--a) * .24)}
+.adorno{position:absolute;left:50%;top:50%;width:calc(var(--a) * 4.15);max-width:none;transform:translate(-50%,-46%);opacity:.22;pointer-events:none;
+  -webkit-mask-image:linear-gradient(transparent 3%,#000 20%);mask-image:linear-gradient(transparent 3%,#000 20%)}
+.quadro{position:relative;flex:none;margin:0;height:calc(var(--a) * .84);aspect-ratio:4/5;background:#050608}
+.q-coruja{height:var(--a)}
+/* fundo até a borda de fora, para o adorno não atravessar a moldura */
+.quadro::before{content:"";position:absolute;inset:-2.5% -3.1%;background:#050608}
+.quadro img{position:absolute;max-width:none}
+.peca,.olhos{inset:0;width:100%;height:100%}
+.moldura{left:-20%;top:-16%;width:140%;height:132%;pointer-events:none}
+/* a peça nasce dos próprios olhos: a máscara abre a partir de cada um */
+.q-tigre{--e:35.3% 38.5%;--d:64.8% 38.1%;--n:0}
+.q-coruja{--e:24.8% 40%;--d:75.3% 40%;--n:1}
+.q-raposa{--e:33.2% 40%;--d:65.8% 40%;--n:2}
+.arma .olhos,.arma .peca{opacity:0}
+.arma.vai .olhos{animation:acende .9s calc(.25s + var(--n) * .22s) cubic-bezier(.4,0,.2,1) both}
+.arma.vai .peca{opacity:1;
+  -webkit-mask-image:radial-gradient(circle at var(--e),#000 calc(var(--r) - 34%),transparent var(--r)),radial-gradient(circle at var(--d),#000 calc(var(--r) - 34%),transparent var(--r));
+  mask-image:radial-gradient(circle at var(--e),#000 calc(var(--r) - 34%),transparent var(--r)),radial-gradient(circle at var(--d),#000 calc(var(--r) - 34%),transparent var(--r));
+  animation:revela 2.4s calc(1.9s + var(--n) * .9s) cubic-bezier(.45,.05,.3,1) both}
+@keyframes acende{from{opacity:0}to{opacity:1}}
+@keyframes revela{from{--r:0%}to{--r:150%}}
+.h-txt{position:relative;z-index:2;padding:0 16px clamp(18px,4.4svh,44px);display:grid;justify-items:center;gap:clamp(8px,1.6svh,16px)}
+.h-txt::before{content:"";position:absolute;z-index:-1;left:50%;top:-6%;width:min(860px,120%);height:112%;transform:translateX(-50%);background:radial-gradient(closest-side,#090a0d 52%,transparent);pointer-events:none}
+.h-txt h1{font:700 clamp(2.9rem,min(7.4vw,12svh),7.6rem)/.9 var(--g);letter-spacing:.02em;text-transform:uppercase;color:var(--tx);white-space:nowrap;animation:sobe .7s .05s var(--ease) both}
 .h-mote{font-size:clamp(.98rem,1.35vw,1.15rem);line-height:1.4;color:#c3c9d0;text-wrap:balance;animation:sobe .7s .12s var(--ease) both}
 .h-bts{animation:sobe .7s .2s var(--ease) both;margin-top:clamp(2px,.8svh,8px)}
 @keyframes sobe{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -169,7 +188,6 @@ section{scroll-margin-top:var(--nav)}
   :root{--nav:62px}
   .marca img{height:46px}
   .h-txt h1{font-size:clamp(2.9rem,15.6vw,4.6rem)}
-  .hero{--qt:max(calc(var(--nav) - 10px),calc(46svh - var(--q) * .56 - 40px))}
   .grade{grid-template-columns:repeat(2,1fr)}
   .filtros{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   .filtros button{padding:0 6px;font-size:.72rem;letter-spacing:.08em}
@@ -193,9 +211,18 @@ section{scroll-margin-top:var(--nav)}
   .h-bts .bt{padding:0 8px;flex:1 1 0;min-width:0;font-size:.76rem;letter-spacing:.08em;white-space:nowrap}
   .h-bts{width:100%;max-width:420px;flex-wrap:nowrap}
 }
-@media (max-height:480px){.hero{--q:120svh;--qt:-9svh}.h-txt h1{font-size:15svh}.h-mote{font-size:.86rem}.h-bts .bt{min-height:42px}}
+@media (orientation:portrait) and (max-width:1100px){
+  /* celular e tablet em pé: coruja em cima, tigre e raposa embaixo */
+  .hero{--a:min(57vw,calc((100svh - 282px) / 2.2))}
+  .quadros{display:grid;grid-template:"c c" auto "t r" auto/auto auto;place-content:center;justify-items:center;gap:calc(var(--a) * .24) calc(var(--a) * .22)}
+  .quadro{height:calc(var(--a) * .76)}
+  .q-coruja{grid-area:c;height:var(--a)}.q-tigre{grid-area:t}.q-raposa{grid-area:r}
+  .adorno{width:min(196vw,calc(var(--a) * 4.1));transform:translate(-50%,-50%) rotate(90deg);-webkit-mask-image:none;mask-image:none}
+}
+@media (orientation:portrait) and (min-width:600px) and (max-width:1100px){.hero{--a:min(57vw,calc((100svh - 340px) / 2.2))}}
+@media (max-height:480px){.hero{--a:min(33svh,33vw)}.h-txt{gap:6px;padding-bottom:12px}.h-txt h1{font-size:13svh}.h-mote{font-size:.86rem}.h-bts .bt{min-height:42px}}
 @media (max-width:360px){.h-bts .bt{font-size:.66rem;padding:0 4px;letter-spacing:.03em}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev,.item{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev,.item,.arma .olhos,.arma .peca{opacity:1;transform:none}}
 
 /* fundo vivo LRGZ: textura de tinta que deriva devagar + luz de cor + grão animado */
 html{background:var(--bg)}

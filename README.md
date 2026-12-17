@@ -1,7 +1,7 @@
 # Kiko Jr Tattoo (prévia LRGZ)
 https://azeugral.github.io/kiko-jr-tattoo/
 
-Hero "Olhares no escuro": `js/olhares.js` (WebGL), celular usa `img/hero/olhares.mp4`.
+Hero em molduras: três quadros, os olhos acendem e a peça aparece em seguida (CSS, script curto no próprio `index.html`). Imagens `img/hero/q-*.webp`; moldura e adorno em `img/hero/*.svg`.
 
 ## CONFIRMAR
 - Endereço/estúdio atual e horários

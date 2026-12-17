@@ -15,11 +15,10 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero/tigre.webp?v=2" as="image" media="(min-width:761px)">
-<link rel="preload" href="img/hero/tigre-o.webp?v=2" as="image" media="(min-width:761px)">
-<link rel="preload" href="img/hero/tigre-f.webp?v=2" as="image" media="(min-width:761px)">
-<link rel="preload" href="img/hero/tigre-m.webp?v=2" as="image" media="(min-width:761px)">
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="preload" href="img/hero/q-tigre-olhos.webp" as="image">
+<link rel="preload" href="img/hero/q-coruja-olhos.webp" as="image">
+<link rel="preload" href="img/hero/q-raposa-olhos.webp" as="image">
+<link rel="stylesheet" href="css/site.css?v=3">
 </head>
 <body>
 <header class="nav" id="nav">
@@ -37,11 +36,36 @@
 
 <main>
 <section class="hero" id="topo">
-  <div class="cena" id="cena" role="img" aria-label="Tigre, coruja e raposa tatuados por Kiko Jr, revelados a partir dos olhos">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <img id="foto" src="img/hero/poster.webp?v=2" alt="" width="900" height="900">
-    <video id="vd" muted playsinline loop preload="auto" poster="img/hero/poster.webp?v=2" aria-hidden="true" hidden></video>
+  <script>document.getElementById('topo').classList.add('arma')</script>
+  <div class="quadros" id="quadros">
+    <img class="adorno" src="img/hero/adorno.svg" alt="" width="1900" height="1080">
+    <figure class="quadro q-tigre">
+      <img class="peca" src="img/hero/q-tigre.webp" alt="Tigre de olhos verdes tatuado por Kiko Jr" width="1000" height="1250">
+      <img class="olhos" src="img/hero/q-tigre-olhos.webp" alt="" width="1000" height="1250">
+      <img class="moldura" src="img/hero/moldura.svg" alt="" width="560" height="660">
+    </figure>
+    <figure class="quadro q-coruja">
+      <img class="peca" src="img/hero/q-coruja.webp" alt="Coruja de olhos laranja tatuada por Kiko Jr" width="1000" height="1250">
+      <img class="olhos" src="img/hero/q-coruja-olhos.webp" alt="" width="1000" height="1250">
+      <img class="moldura" src="img/hero/moldura.svg" alt="" width="560" height="660">
+    </figure>
+    <figure class="quadro q-raposa">
+      <img class="peca" src="img/hero/q-raposa.webp" alt="Raposa de olhos âmbar tatuada por Kiko Jr" width="1000" height="1250">
+      <img class="olhos" src="img/hero/q-raposa-olhos.webp" alt="" width="1000" height="1250">
+      <img class="moldura" src="img/hero/moldura.svg" alt="" width="560" height="660">
+    </figure>
   </div>
+  <script>
+  /* espera as imagens e solta a sequência (olhos, depois a peça); o movimento é todo CSS */
+  (function () {
+    var h = document.getElementById('topo');
+    function vai() { h.classList.add('vai'); }
+    Promise.all([].map.call(h.querySelectorAll('.peca,.olhos'), function (i) {
+      return i.decode().catch(function () { if (i.className === 'olhos') i.remove(); });
+    })).then(vai, vai);
+    setTimeout(vai, 4000);
+  })();
+  </script>
   <div class="h-txt">
     <h1>Kiko Jr</h1>
     <p class="h-mote">Projetos personalizados em realismo e maori. São José, SC.</p>
@@ -188,8 +212,6 @@
 </div>
 
 <script src="js/obras.js?v=2"></script>
-<script src="js/olhos.js?v=2"></script>
-<script src="js/olhares.js?v=2"></script>
 <script src="js/main.js?v=2"></script>
 </body>
 </html>
